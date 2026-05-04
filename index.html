@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Happy Birthday Anjali 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff6eb4;
+    --gold: #ffd700;
+    --rose: #ff3d8b;
+    --lavender: #c084fc;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family:'Quicksand',sans-serif;
+    background:#1a0533;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  /* ── STATIC BG GRADIENT (no attachment:fixed = no repaint) ── */
+  .bg-layer {
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:linear-gradient(160deg,#1a0533 0%,#3b0764 40%,#6b21a8 70%,#1a0533 100%);
+  }
+
+  /* ── PARTICLES  (fewer, GPU-only transform) ── */
+  .particles { position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .particle {
+    position:absolute; border-radius:50%;
+    will-change:transform; opacity:0;
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform:translateY(105vh) rotate(0deg);   opacity:0; }
+    8%   { opacity:.7; }
+    92%  { opacity:.7; }
+    100% { transform:translateY(-10vh) rotate(540deg); opacity:0; }
+  }
+
+
+
+  /* ── SECTIONS ── */
+  section {
+    position:relative; z-index:3;
+    min-height:100svh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:48px 16px;
+  }
+
+  .divider {
+    position:relative; z-index:3;
+    height:1px; margin:0 auto; width:70%;
+    background:linear-gradient(90deg,transparent,rgba(255,110,180,.5),rgba(192,132,252,.5),transparent);
+  }
+
+  /* ── GLASS CARD (single blur layer, not stacked) ── */
+  .card {
+    background:rgba(255,255,255,0.10);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:28px;
+    box-shadow:0 8px 48px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2);
+    padding:32px 24px;
+    width:100%; max-width:480px;
+    text-align:center;
+  }
+
+  /* ── RIBBON ── */
+  .ribbon {
+    display:inline-block;
+    background:linear-gradient(135deg,rgba(255,215,0,.2),rgba(255,110,180,.2));
+    border:1px solid rgba(255,215,0,.4);
+    border-radius:20px; padding:6px 18px;
+    color:var(--gold); font-size:.78rem; font-weight:700;
+    letter-spacing:1.2px; text-transform:uppercase; margin-bottom:16px;
+  }
+
+  /* ── HERO ── */
+  h1.hero {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(2.6rem,11vw,4.2rem);
+    color:#fff; line-height:1.15;
+    animation:glowPulse 3s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%,100% { text-shadow:0 0 40px rgba(255,110,180,.8); }
+    50%      { text-shadow:0 0 70px rgba(255,215,0,.9),0 0 110px rgba(255,110,180,.5); }
+  }
+
+  h2.sec-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.4rem,5.5vw,2rem);
+    color:#fff; margin-bottom:18px;
+    text-shadow:0 2px 16px rgba(255,110,180,.5);
+  }
+
+  p.sub {
+    color:rgba(255,255,255,.82);
+    font-size:.97rem; line-height:1.7; margin-bottom:14px;
+  }
+
+  .emoji-row { font-size:1.5rem; letter-spacing:5px; margin:10px 0; }
+
+  /* ── BOUNCE EMOJIS ROW ── */
+  .bounce-row { display:flex; justify-content:center; gap:10px; margin:12px 0; font-size:1.6rem; }
+  .bounce-row span { display:inline-block; animation:bounce 1.4s ease-in-out infinite; }
+  .bounce-row span:nth-child(2) { animation-delay:.15s; }
+  .bounce-row span:nth-child(3) { animation-delay:.3s; }
+  .bounce-row span:nth-child(4) { animation-delay:.45s; }
+  .bounce-row span:nth-child(5) { animation-delay:.6s; }
+  .bounce-row span:nth-child(6) { animation-delay:.75s; }
+  @keyframes bounce {
+    0%,100% { transform:translateY(0) scale(1); }
+    40%      { transform:translateY(-10px) scale(1.15); }
+    60%      { transform:translateY(-5px) scale(1.05); }
+  }
+
+  /* ── CUTE STICKER BADGES ── */
+  .sticker-badges { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:14px 0; }
+  .sbadge {
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:50px; padding:7px 14px;
+    font-size:1rem; color:#fff; font-weight:600;
+    animation:badgePop .4s cubic-bezier(.34,1.56,.64,1) both;
+    transition:transform .15s;
+  }
+  .sbadge:active { transform:scale(.92); }
+  @keyframes badgePop { from{transform:scale(0);opacity:0;} to{transform:scale(1);opacity:1;} }
+
+  /* ── BUTTON ── */
+  .btn {
+    display:inline-block;
+    background:linear-gradient(135deg,rgba(255,110,180,.4),rgba(192,132,252,.4));
+    border:1px solid rgba(255,255,255,.4);
+    color:#fff; padding:14px 34px; border-radius:50px;
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:1rem;
+    cursor:pointer; margin-top:18px;
+    box-shadow:0 4px 20px rgba(255,110,180,.3);
+    transition:transform .12s,box-shadow .12s;
+    -webkit-appearance:none; appearance:none;
+  }
+  .btn:active { transform:scale(.94); box-shadow:0 2px 10px rgba(255,110,180,.2); }
+
+  /* ── TIMER ── */
+  .timer-section {
+    display:flex; flex-direction:column;
+    align-items:center; margin:22px 0 18px;
+  }
+  .timer-label-top {
+    font-size:.72rem; letter-spacing:2.5px; text-transform:uppercase;
+    color:rgba(255,255,255,.5); margin-bottom:20px; font-weight:600;
+  }
+  .timer-row {
+    display:flex; align-items:center;
+    justify-content:center; gap:4px; width:100%;
+  }
+  .t-block {
+    display:flex; flex-direction:column;
+    align-items:center; flex:1; max-width:72px;
+  }
+  .t-num-wrap {
+    position:relative; width:100%;
+    aspect-ratio:1/1.08;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .t-ring {
+    position:absolute; inset:0; border-radius:16px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 0 0 1px rgba(255,110,180,.1) inset,0 6px 20px rgba(0,0,0,.3);
+    overflow:hidden;
+  }
+  .t-ring::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(160deg,rgba(255,255,255,.12) 0%,transparent 55%);
+  }
+  /* Glow border — GPU spin only */
+  .t-glow {
+    position:absolute; inset:-1px; border-radius:17px; opacity:.5;
+    will-change:transform;
+  }
+  .t-block:nth-child(1) .t-glow { background:conic-gradient(from 0deg,#ff6eb4 0deg 80deg,transparent 80deg 360deg); animation:spinG 3s linear infinite; }
+  .t-block:nth-child(3) .t-glow { background:conic-gradient(from 90deg,#ffd700 0deg 80deg,transparent 80deg 360deg); animation:spinG 3.5s linear infinite reverse; }
+  .t-block:nth-child(5) .t-glow { background:conic-gradient(from 180deg,#c084fc 0deg 80deg,transparent 80deg 360deg); animation:spinG 2.8s linear infinite; }
+  .t-block:nth-child(7) .t-glow { background:conic-gradient(from 270deg,#ff3d8b 0deg 80deg,transparent 80deg 360deg); animation:spinG 4s linear infinite reverse; }
+  @keyframes spinG { to { transform:rotate(360deg); } }
+
+  .t-mask {
+    position:absolute; inset:2px; border-radius:14px;
+    background:linear-gradient(135deg,#1e0a3c,#2d0d52);
+  }
+  .t-num {
+    position:relative; z-index:2;
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1.8rem,7.5vw,2.6rem);
+    color:var(--gold);
+    text-shadow:0 0 16px rgba(255,215,0,.85);
+    line-height:1; will-change:transform;
+    transition:transform .1s ease;
+  }
+  .t-num.bump { animation:numBump .18s ease; }
+  @keyframes numBump { 0%,100%{transform:scale(1);} 50%{transform:scale(1.18);} }
+  .t-lbl {
+    margin-top:7px; font-size:.63rem; letter-spacing:1.5px;
+    text-transform:uppercase; color:rgba(255,255,255,.55); font-weight:600;
+  }
+  .t-colon {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1.4rem,6vw,2rem);
+    color:var(--pink); opacity:.65;
+    padding-bottom:18px; flex-shrink:0;
+    animation:colonBlink 1s step-end infinite;
+  }
+  @keyframes colonBlink { 0%,100%{opacity:.65;} 50%{opacity:.1;} }
+
+  .birthday-msg {
+    font-family:'Dancing Script',cursive;
+    font-size:1.7rem; color:var(--gold);
+    animation:glowPulse 1.5s infinite;
+    display:none; padding:16px 0;
+    text-shadow:0 0 30px rgba(255,215,0,.8);
+  }
+
+  /* ── QUOTES ── */
+  .quote-card {
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:20px; padding:22px 20px;
+    margin:11px 0; text-align:left;
+    transition:transform .2s ease;
+  }
+  .quote-card:active { transform:scale(.98); }
+  .quote-text {
+    font-family:'Playfair Display',serif;
+    font-style:italic; font-size:.96rem;
+    color:rgba(255,255,255,.93); line-height:1.7; margin-bottom:8px;
+  }
+  .quote-author { color:var(--gold); font-size:.82rem; font-weight:700; }
+
+  /* ── MEMORY GRID ── */
+  .memory-grid {
+    display:grid; grid-template-columns:repeat(2,1fr);
+    gap:11px; width:100%; max-width:480px;
+  }
+  .memory-card {
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:20px; padding:22px 12px; text-align:center;
+    transition:transform .15s,background .15s;
+  }
+  .memory-card:active { transform:scale(.95); background:rgba(255,255,255,.18); }
+  .memory-emoji { font-size:2rem; display:block; margin-bottom:7px; }
+  .memory-title { color:#fff; font-weight:700; font-size:.87rem; }
+  .memory-sub { color:rgba(255,255,255,.55); font-size:.74rem; margin-top:3px; }
+
+  /* ── LETTER ── */
+  .letter-body {
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.17);
+    border-radius:18px; padding:22px 18px;
+    text-align:left; line-height:1.85;
+    color:rgba(255,255,255,.9); font-size:.94rem;
+  }
+  .letter-body p { margin-bottom:12px; }
+  .letter-sign {
+    font-family:'Dancing Script',cursive;
+    font-size:1.55rem; color:var(--gold);
+    margin-top:16px; text-shadow:0 0 16px rgba(255,215,0,.6);
+  }
+
+  /* ── CAKE ── */
+  .cake-wrap { display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .cake-svg {
+    filter:drop-shadow(0 0 20px rgba(255,110,180,.65));
+    animation:floatCake 3s ease-in-out infinite;
+    will-change:transform;
+  }
+  @keyframes floatCake { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+
+  /* ── PILLS ── */
+  .pills { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:20px; }
+  .pill {
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:50px; padding:9px 17px;
+    color:#fff; font-size:.86rem; font-weight:600;
+    transition:background .15s;
+  }
+  .pill:active { background:rgba(255,110,180,.3); }
+
+  /* ── SHIMMER (only one per card, no stacking) ── */
+  .shimmer { position:relative; overflow:hidden; }
+  .shimmer::after {
+    content:''; position:absolute;
+    top:-50%; left:-60%; width:35%; height:200%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+    animation:shimmer 5s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes shimmer { 0%{left:-60%;} 100%{left:120%;} }
+
+  /* ── CONFETTI CANVAS ── */
+  #confetti-canvas {
+    position:fixed; inset:0; width:100%; height:100%;
+    pointer-events:none; z-index:999;
+  }
+
+  /* ── SPARKLE STARS (CSS only, no JS) ── */
+  .sparkle-ring { display:flex; justify-content:center; gap:6px; margin:8px 0; }
+  .sparkle-ring span { display:inline-block; animation:twinkle 1.6s ease-in-out infinite; font-size:1.1rem; }
+  .sparkle-ring span:nth-child(2){animation-delay:.2s;}
+  .sparkle-ring span:nth-child(3){animation-delay:.4s;}
+  .sparkle-ring span:nth-child(4){animation-delay:.6s;}
+  .sparkle-ring span:nth-child(5){animation-delay:.8s;}
+  @keyframes twinkle { 0%,100%{transform:scale(1);opacity:.7;} 50%{transform:scale(1.35);opacity:1;} }
+
+
+
+  ::-webkit-scrollbar { display:none; }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<canvas id="confetti-canvas"></canvas>
+<div class="particles" id="particles"></div>
+
+
+<!-- ═══════ HOME ═══════ -->
+<section id="home">
+  <div class="card shimmer">
+    <div class="ribbon">✨ Special Day ✨</div>
+    <h1 class="hero">Happy Birthday<br>Anjali! 🌸</h1>
+
+    <div class="bounce-row">
+      <span>🎉</span><span>🎊</span><span>🎁</span><span>🌺</span><span>🦋</span><span>💖</span>
+    </div>
+
+    <div class="sticker-badges">
+      <span class="sbadge">🌸 Queen</span>
+      <span class="sbadge">💅 Slay</span>
+      <span class="sbadge">✨ Sparkle</span>
+      <span class="sbadge">🦋 Free</span>
+      <span class="sbadge">🍰 Sweet</span>
+      <span class="sbadge">🌟 Star</span>
+    </div>
+
+    <p class="sub" style="margin-top:14px;">
+      Today the world became a brighter place — because it's your birthday, my dearest Bhanji!
+      May every moment sparkle with joy, love, and laughter. 🌟
+    </p>
+    <p class="sub" style="color:var(--gold);font-family:'Dancing Script',cursive;font-size:1.25rem;">
+      23rd May — A day written in stars ⭐
+    </p>
+
+    <div class="sparkle-ring">
+      <span>⭐</span><span>🌟</span><span>✨</span><span>💫</span><span>⭐</span>
+    </div>
+
+    <button class="btn" onclick="launchConfetti()">🎊 Celebrate!</button>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ COUNTDOWN ═══════ -->
+<section id="countdown">
+  <div class="card shimmer">
+    <div class="ribbon">⏳ Birthday Countdown</div>
+    <h2 class="sec-title">Time Until Anjali's Birthday</h2>
+
+    <div class="timer-section">
+      <div class="timer-label-top">Counting every second for you 💕</div>
+      <div class="timer-row">
+
+        <div class="t-block">
+          <div class="t-num-wrap">
+            <div class="t-glow"></div>
+            <div class="t-ring"></div>
+            <div class="t-mask"></div>
+            <span class="t-num" id="t-days">00</span>
+          </div>
+          <div class="t-lbl">Days</div>
+        </div>
+
+        <div class="t-colon">:</div>
+
+        <div class="t-block">
+          <div class="t-num-wrap">
+            <div class="t-glow"></div>
+            <div class="t-ring"></div>
+            <div class="t-mask"></div>
+            <span class="t-num" id="t-hours">00</span>
+          </div>
+          <div class="t-lbl">Hours</div>
+        </div>
+
+        <div class="t-colon">:</div>
+
+        <div class="t-block">
+          <div class="t-num-wrap">
+            <div class="t-glow"></div>
+            <div class="t-ring"></div>
+            <div class="t-mask"></div>
+            <span class="t-num" id="t-mins">00</span>
+          </div>
+          <div class="t-lbl">Mins</div>
+        </div>
+
+        <div class="t-colon">:</div>
+
+        <div class="t-block">
+          <div class="t-num-wrap">
+            <div class="t-glow"></div>
+            <div class="t-ring"></div>
+            <div class="t-mask"></div>
+            <span class="t-num" id="t-secs">00</span>
+          </div>
+          <div class="t-lbl">Secs</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="birthday-msg" id="bday-msg">🎂 It's Anjali's Birthday TODAY! 🎂</div>
+    <p class="sub">Every second brings us closer to celebrating you! 💫</p>
+
+    <div class="bounce-row">
+      <span>🎈</span><span>🎀</span><span>🎁</span><span>🎊</span><span>🌸</span><span>🎉</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ WISHES ═══════ -->
+<section id="wishes">
+  <div style="width:100%;max-width:480px;">
+    <div class="ribbon">💌 Wishes &amp; Quotes</div>
+    <h2 class="sec-title" style="text-align:center;">Words from the Heart</h2>
+
+    <div class="quote-card">
+      <p class="quote-text">"May your birthday be the start of a year filled with good luck, good health, and much happiness."</p>
+      <span class="quote-author">🌸 With all my love, for you Anjali</span>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"You don't get older, you level up! Keep shining, keep glowing — the world is better with you in it. 🦋"</p>
+      <span class="quote-author">✨ A birthday truth</span>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"Wishing you a day as beautiful as your smile, as warm as your heart, and as bright as your future, dear Anjali."</p>
+      <span class="quote-author">💖 From your family</span>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"Count your life by smiles, not tears. Count your age by friends, not years. Happy Birthday! 🌺"</p>
+      <span class="quote-author">🌟 — John Lennon inspired</span>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"Today is your day to shine even brighter than all the stars in the sky combined. You are amazing, Anjali!"</p>
+      <span class="quote-author">🎆 Celebrating YOU</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ MOMENTS ═══════ -->
+<section id="memories">
+  <div style="width:100%;max-width:480px;text-align:center;">
+    <div class="ribbon">💎 Special Moments</div>
+    <h2 class="sec-title">Moments That Define You</h2>
+    <div class="memory-grid">
+      <div class="memory-card"><span class="memory-emoji">😂</span><div class="memory-title">Endless Laughter</div><div class="memory-sub">Your giggle is contagious</div></div>
+      <div class="memory-card"><span class="memory-emoji">💃</span><div class="memory-title">Dance Moments</div><div class="memory-sub">You light up every room</div></div>
+      <div class="memory-card"><span class="memory-emoji">🌺</span><div class="memory-title">Your Kindness</div><div class="memory-sub">Heart of pure gold</div></div>
+      <div class="memory-card"><span class="memory-emoji">📚</span><div class="memory-title">Your Wisdom</div><div class="memory-sub">Sharp as a star</div></div>
+      <div class="memory-card"><span class="memory-emoji">🍰</span><div class="memory-title">Sweet Memories</div><div class="memory-sub">Every moment precious</div></div>
+      <div class="memory-card"><span class="memory-emoji">🦋</span><div class="memory-title">Your Dreams</div><div class="memory-sub">Soar high, butterfly!</div></div>
+      <div class="memory-card"><span class="memory-emoji">🌟</span><div class="memory-title">Your Glow</div><div class="memory-sub">Born to shine bright</div></div>
+      <div class="memory-card"><span class="memory-emoji">🤗</span><div class="memory-title">Your Hugs</div><div class="memory-sub">Warmest ever felt</div></div>
+    </div>
+
+    <div class="sticker-badges" style="margin-top:20px;">
+      <span class="sbadge">🌈 Rainbow</span>
+      <span class="sbadge">🎀 Pretty</span>
+      <span class="sbadge">💝 Loved</span>
+      <span class="sbadge">🪄 Magic</span>
+      <span class="sbadge">🌙 Dreamy</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ LETTER ═══════ -->
+<section id="letter">
+  <div class="card shimmer">
+    <div class="ribbon">📜 A Letter for Anjali</div>
+    <h2 class="sec-title">Dear Bhanji,</h2>
+
+    <div class="sparkle-ring">
+      <span>💖</span><span>🌸</span><span>✨</span><span>🌸</span><span>💖</span>
+    </div>
+
+    <div class="letter-body">
+      <p>On this beautiful day of 23rd May, I want to take a moment to tell you how incredibly special you are to me and to everyone who is lucky enough to know you.</p>
+      <p>You came into this world like a ray of golden sunshine, and ever since that day, everything has been brighter, warmer, and more joyful. You have a way of making every ordinary moment feel extraordinary. 🌟</p>
+      <p>As you step into another year of life, I pray that the universe wraps you in its warmest embrace — filling your path with success, your heart with love, your days with laughter, and your soul with peace. 🌸</p>
+      <p>May all your dreams bloom like flowers in spring. May every door you knock on open wide for you. May you always know how deeply, truly, endlessly loved you are.</p>
+      <p>You are not just my Bhanji — you are my pride, my joy, my favourite person in the whole world. Here's to YOU, Anjali! 🥂</p>
+      <div class="letter-sign">With all my love,<br>Always &amp; Forever 💖</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ CAKE ═══════ -->
+<section id="cake">
+  <div class="card shimmer">
+    <div class="ribbon">🎂 Make a Wish!</div>
+    <h2 class="sec-title">Blow the Candles, Anjali! 🕯️</h2>
+    <div class="cake-wrap">
+      <svg class="cake-svg" width="170" height="195" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="72" y="30" width="10" height="35" rx="5" fill="#ff6eb4"/>
+        <rect x="95" y="20" width="10" height="45" rx="5" fill="#c084fc"/>
+        <rect x="118" y="30" width="10" height="35" rx="5" fill="#ffd700"/>
+        <ellipse cx="77" cy="24" rx="6" ry="10" fill="#ffd700" opacity="0.9"><animate attributeName="ry" values="10;12;8;11;10" dur="0.6s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="100" cy="14" rx="6" ry="10" fill="#ff6eb4" opacity="0.9"><animate attributeName="ry" values="10;8;12;10;11" dur="0.5s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="123" cy="24" rx="6" ry="10" fill="#c084fc" opacity="0.9"><animate attributeName="ry" values="10;12;9;11;10" dur="0.7s" repeatCount="indefinite"/></ellipse>
+        <rect x="40" y="70" width="120" height="45" rx="8" fill="#ff6eb4"/>
+        <ellipse cx="100" cy="70" rx="60" ry="12" fill="#ff8ec5"/>
+        <ellipse cx="100" cy="115" rx="60" ry="12" fill="#e0559e"/>
+        <path d="M50,70 Q60,85 50,100" stroke="#fff" stroke-width="3" fill="none" opacity="0.5"/>
+        <path d="M80,70 Q90,88 80,100" stroke="#fff" stroke-width="3" fill="none" opacity="0.5"/>
+        <path d="M120,70 Q130,88 120,100" stroke="#fff" stroke-width="3" fill="none" opacity="0.5"/>
+        <path d="M150,70 Q160,85 150,100" stroke="#fff" stroke-width="3" fill="none" opacity="0.5"/>
+        <rect x="30" y="118" width="140" height="60" rx="8" fill="#c084fc"/>
+        <ellipse cx="100" cy="118" rx="70" ry="14" fill="#d4a0ff"/>
+        <ellipse cx="100" cy="178" rx="70" ry="14" fill="#9d5fd6"/>
+        <circle cx="60" cy="148" r="5" fill="#ffd700" opacity="0.8"/>
+        <circle cx="80" cy="138" r="4" fill="#ff6eb4" opacity="0.8"/>
+        <circle cx="100" cy="148" r="5" fill="#fff" opacity="0.7"/>
+        <circle cx="120" cy="138" r="4" fill="#ffd700" opacity="0.8"/>
+        <circle cx="140" cy="148" r="5" fill="#ff6eb4" opacity="0.8"/>
+        <ellipse cx="100" cy="192" rx="80" ry="14" fill="rgba(255,255,255,0.2)"/>
+        <text x="42" y="145" font-size="12" fill="#ffd700">★</text>
+        <text x="148" y="145" font-size="12" fill="#ffd700">★</text>
+        <text x="95" y="162" font-size="11" fill="#fff" opacity="0.8">ANJALI</text>
+      </svg>
+
+      <p class="sub">Close your eyes, make a wish, and let it come true! 🌠<br>You deserve every magical thing this world has to offer!</p>
+
+      <div class="bounce-row">
+        <span>🌠</span><span>💫</span><span>✨</span><span>⭐</span><span>🌟</span><span>💫</span>
+      </div>
+
+      <button class="btn" onclick="launchConfetti()">🎉 Pop the Confetti!</button>
+    </div>
+    <div class="pills">
+      <span class="pill">🌟 Health</span>
+      <span class="pill">💖 Love</span>
+      <span class="pill">🏆 Success</span>
+      <span class="pill">😂 Laughter</span>
+      <span class="pill">🌺 Peace</span>
+      <span class="pill">✨ Magic</span>
+      <span class="pill">🦋 Freedom</span>
+      <span class="pill">🌈 Joy</span>
+      <span class="pill">🍀 Luck</span>
+      <span class="pill">🌙 Dreams</span>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ═══════════════════════════════════════════════
+   PARTICLES — reduced count, GPU-only transform
+═══════════════════════════════════════════════ */
+(function(){
+  const colors=['#ff6eb4','#ffd700','#c084fc','#ff3d8b','#fff','#ffb347'];
+  const pc=document.getElementById('particles');
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<10;i++){
+    const el=document.createElement('div');
+    el.className='particle';
+    const s=Math.random()*6+3;
+    el.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${colors[i%colors.length]};animation-duration:${Math.random()*14+10}s;animation-delay:${Math.random()*14}s;border-radius:${Math.random()>.5?'50%':'4px'};`;
+    frag.appendChild(el);
+  }
+  pc.appendChild(frag);
+})();
+
+
+
+/* ═══════════════════════════════════════════════
+   COUNTDOWN — efficient DOM updates
+═══════════════════════════════════════════════ */
+const prevVals={};
+function updateTimer(){
+  const now=new Date();
+  const yr=now.getFullYear();
+  let bd=new Date(yr,4,23,0,0,0);
+  if(now>=bd) bd=new Date(yr+1,4,23,0,0,0);
+  const diff=bd-now;
+  if(diff<=0){
+    document.querySelector('.timer-section').style.display='none';
+    document.getElementById('bday-msg').style.display='block';
+    return;
+  }
+  const vals={
+    days:Math.floor(diff/86400000),
+    hours:Math.floor((diff%86400000)/3600000),
+    mins:Math.floor((diff%3600000)/60000),
+    secs:Math.floor((diff%60000)/1000)
+  };
+  ['days','hours','mins','secs'].forEach(k=>{
+    const el=document.getElementById('t-'+k);
+    const str=String(vals[k]).padStart(2,'0');
+    if(str!==prevVals[k]){
+      el.textContent=str;
+      el.classList.remove('bump');
+      void el.offsetWidth;
+      el.classList.add('bump');
+      prevVals[k]=str;
+    }
+  });
+}
+updateTimer();
+setInterval(updateTimer,1000);
+
+/* ═══════════════════════════════════════════════
+   CONFETTI — pooled canvas, requestAnimationFrame
+═══════════════════════════════════════════════ */
+const canvas=document.getElementById('confetti-canvas');
+const ctx=canvas.getContext('2d');
+let pieces=[];
+let rafId=null;
+const confettiColors=['#ff6eb4','#ffd700','#c084fc','#ff3d8b','#fff','#ffb347','#7fffd4','#87ceeb'];
+const confettiEmoji=['🎊','✨','🌸','💖','⭐'];
+
+function resizeCanvas(){ canvas.width=innerWidth; canvas.height=innerHeight; }
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas,{passive:true});
+
+function launchConfetti(){
+  if(rafId) cancelAnimationFrame(rafId);
+  pieces=[];
+  for(let i=0;i<140;i++){
+    pieces.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height-canvas.height,
+      r:Math.random()*6+3,
+      d:Math.random()*200,
+      color:confettiColors[Math.floor(Math.random()*confettiColors.length)],
+      tiltAngle:0,
+      tiltInc:Math.random()*.06+.04,
+      shape:Math.random()>.6?'circle':'rect',
+      vy:Math.random()*2+1.5
+    });
+  }
+  let killTimer=setTimeout(()=>{
+    pieces=[];
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    rafId=null;
+  },5000);
+  function draw(){
+    if(!pieces.length){ clearTimeout(killTimer); rafId=null; return; }
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.globalAlpha=.88;
+    for(let i=0,len=pieces.length;i<len;i++){
+      const p=pieces[i];
+      p.tiltAngle+=p.tiltInc;
+      p.y+=p.vy;
+      p.x+=Math.sin(p.d)*.9;
+      const tilt=Math.sin(p.tiltAngle)*10;
+      ctx.beginPath();
+      ctx.fillStyle=p.color;
+      if(p.shape==='circle'){
+        ctx.arc(p.x+tilt+p.r,p.y,p.r,0,Math.PI*2);
+      } else {
+        ctx.rect(p.x+tilt,p.y,p.r*1.6,p.r*.7);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    pieces=pieces.filter(p=>p.y<canvas.height+20);
+    rafId=requestAnimationFrame(draw);
+  }
+  rafId=requestAnimationFrame(draw);
+}
+
+/* Auto-launch confetti ONCE after 800ms */
+setTimeout(launchConfetti,800);
+</script>
+</body>
+</html>
